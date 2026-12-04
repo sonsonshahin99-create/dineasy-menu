@@ -1,0 +1,17 @@
+**
+!Dockerfile
+!package.json
+!package-lock.json
+!index.html
+!privacy.html
+!style.css
+!script.js
+!menu.js
+!customization.js
+!server.mjs
+!mail.mjs
+!postgres.mjs
+!schema.sql
+!schema.postgres.sql
+!assets/
+!assets/**

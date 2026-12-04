@@ -7,7 +7,43 @@ function escapeHtml(value) {
     return String(value).replace(/[&<>"']/g, character => entities[character]);
 }
 
-export function createMailer({GMAIL_USER: user, GMAIL_APP_PASSWORD: pass}) {
+function createGmailApiMailer(user, clientId, clientSecret, refreshToken) {
+    const composer = nodemailer.createTransport({streamTransport: true, buffer: true});
+    return async function send(message) {
+        try {
+            const token = await fetch('https://oauth2.googleapis.com/token', {
+                method: 'POST',
+                body: new URLSearchParams({
+                    client_id: clientId, client_secret: clientSecret,
+                    refresh_token: refreshToken, grant_type: 'refresh_token'
+                }),
+                signal: AbortSignal.timeout(8000)
+            });
+            if (!token.ok) throw new Error('Gmail authorization failed.');
+            const {access_token: accessToken} = await token.json();
+            const {message: mime} = await composer.sendMail({...message, from: {name: 'DineEasy', address: user}});
+            const response = await fetch('https://gmail.googleapis.com/gmail/v1/users/me/messages/send', {
+                method: 'POST',
+                headers: {Authorization: 'Bearer ' + accessToken, 'Content-Type': 'application/json'},
+                body: JSON.stringify({raw: mime.toString('base64url')}),
+                signal: AbortSignal.timeout(8000)
+            });
+            if (!response.ok) throw new Error('Gmail rejected the message.');
+            return true;
+        } catch {
+            console.error('DineEasy Gmail API email delivery failed.');
+            return false;
+        }
+    };
+}
+
+export function createMailer({
+    GMAIL_USER: user, GMAIL_APP_PASSWORD: pass,
+    GMAIL_CLIENT_ID: clientId, GMAIL_CLIENT_SECRET: clientSecret, GMAIL_REFRESH_TOKEN: refreshToken
+}) {
+    if (user && clientId && clientSecret && refreshToken) {
+        return createGmailApiMailer(user, clientId, clientSecret, refreshToken);
+    }
     const transport = user && pass && nodemailer.createTransport({
         host: 'smtp.gmail.com', port: 465, secure: true,
         auth: {user, pass}, connectionTimeout: 8000, greetingTimeout: 8000, socketTimeout: 12000

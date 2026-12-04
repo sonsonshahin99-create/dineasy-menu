@@ -157,12 +157,17 @@ const bookingDate = document.getElementById('bookingDate');
 const bookingTime = document.getElementById('bookingTime');
 const partySize = document.getElementById('partySize');
 const reservationList = document.getElementById('reservationList');
-function localDate(date = new Date()) {
-    return date.getFullYear() + '-' + String(date.getMonth()+1).padStart(2,'0') + '-' + String(date.getDate()).padStart(2,'0');
+const restaurantClock = new Intl.DateTimeFormat('sv-SE', {
+    timeZone: 'Europe/Budapest', year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+});
+function addCalendarDays(date, days) {
+    return new Date(Date.parse(date + 'T00:00:00Z') + days * 86_400_000).toISOString().slice(0, 10);
 }
 function setDateBounds() {
-    bookingDate.min = localDate();
-    const max = new Date(); max.setDate(max.getDate()+90); bookingDate.max = localDate(max);
+    const [today] = restaurantClock.format(new Date()).split(' ');
+    bookingDate.min = today;
+    bookingDate.max = addCalendarDays(today, 90);
 }
 setDateBounds();
 for (let hour=12; hour<=21; hour++) {
@@ -233,7 +238,8 @@ const tableButtons = tableCapacities.map((capacity, index) => {
 function updateFloorPlan(suggestTable = false) {
     const request = {date: bookingDate.value, time: bookingTime.value, guests: partySize.value};
     const hasDetails = Boolean(request.date && request.time && request.guests);
-    const validSlot = hasDetails && bookingDate.validity.valid && new Date(request.date + 'T' + request.time) > new Date();
+    const validSlot = hasDetails && bookingDate.validity.valid &&
+        request.date + ' ' + request.time > restaurantClock.format(new Date());
     const states = validSlot ? tableStates(request, remoteReservations ?? getReservations()) : tableCapacities.map(() => '');
     if (states[selectedTable - 1] !== 'Available') selectedTable = 0;
     const firstAvailable = states.indexOf('Available') + 1;
@@ -299,8 +305,8 @@ reservationForm.addEventListener('submit', async event => {
     const request=Object.fromEntries(new FormData(reservationForm));
     request.name=request.name.trim();
     if (!request.name) { status(reservationStatus,'Enter your full name.',false); return; }
-    const when=new Date(request.date+'T'+request.time+':00');
-    if (!Number.isFinite(when.getTime()) || when <= new Date() || request.date>bookingDate.max) { status(reservationStatus,'Choose a future date and time within the next 90 days.',false); return; }
+    if (!request.date || !request.time || request.date + ' ' + request.time <= restaurantClock.format(new Date()) ||
+        request.date > bookingDate.max) { status(reservationStatus,'Choose a future date and time within the next 90 days.',false); return; }
     const requests=getReservations();
     if (requests.some(r=>r.email.toLowerCase()===request.email.toLowerCase() && r.date===request.date && r.time===request.time)) { status(reservationStatus,'You already saved a request for this time with this email.',false); return; }
     request.table = selectedTable;
@@ -353,9 +359,7 @@ reservationForm.addEventListener('submit', async event => {
     const message = connected ? 'Table reserved. Reference ' : 'Table saved on this device. Reference ';
     status(reservationStatus, message + request.id + '.' + emailNotice, true);
 });
-const tomorrow = new Date();
-tomorrow.setDate(tomorrow.getDate() + 1);
-if (!bookingDate.value) bookingDate.value = localDate(tomorrow);
+if (!bookingDate.value) bookingDate.value = addCalendarDays(bookingDate.min, 1);
 if (!bookingTime.value) bookingTime.value = '19:00';
 if (!partySize.value) partySize.value = '2';
 updateFloorPlan(true);

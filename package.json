@@ -1,8 +1,23 @@
 {
     "name": "dineeasy",
     "private": true,
+    "contributors": [
+        {
+            "name": "Khaled Gebril",
+            "role": "Frontend Developer"
+        },
+        {
+            "name": "Yassin Shahin",
+            "role": "Database Developer and Presentation Preparation"
+        },
+        {
+            "name": "Adham Jamal",
+            "role": "Backend Developer"
+        }
+    ],
     "scripts": {
         "start": "node --env-file-if-exists=.env server.mjs",
+        "qr": "node scripts/generate-qr.mjs",
         "test:watch": "vitest",
         "test:e2e": "playwright test",
         "test:coverage": "vitest run --coverage",
@@ -17,9 +32,13 @@
         "@playwright/test": "^1.57.0",
         "@vitest/coverage-v8": "^4.1.12",
         "jsdom": "^27.4.0",
+        "jsqr": "^1.4.0",
+        "pngjs": "^7.0.0",
+        "qrcode": "^1.5.4",
         "vitest": "^4.1.12"
     },
     "dependencies": {
-        "nodemailer": "^10.6.2"
+        "nodemailer": "^10.6.2",
+        "pg": "^8.23.1"
     }
 }

@@ -73,6 +73,43 @@ test('filters dishes and checks out with a priced meal customization', async ({p
     await expect(page.locator('#receiptTotal')).toHaveText(total);
 });
 
+test('keeps the editor total visible while scrolling and resets dietary substitutions', async ({page}) => {
+    const filter = page.getByLabel('Dietary preference');
+    await filter.selectOption('Halal');
+    await expect(page.getByRole('heading', {name:'Chicken Piccata',exact:true})).toBeVisible();
+    await expect(page.getByRole('heading', {name:'Prosciutto & Melon',exact:true})).toHaveCount(0);
+    await filter.selectOption('Vegetarian');
+    await expect(page.getByRole('heading', {name:'Chicken Piccata',exact:true})).toHaveCount(0);
+    const open = page.getByRole('button', {name:'Customize Cappuccino',exact:true});
+    await open.click();
+
+    const editor = page.getByRole('dialog', {name:'Cappuccino',exact:true});
+    const total = editor.locator('#dishPrice');
+    const base = Number((await total.innerText()).slice(1));
+    const milk = editor.getByRole('group', {name:/Milk/});
+    await expect(milk.getByRole('radio', {name:'Whole'})).toBeChecked();
+    await milk.getByRole('radio', {name:/Oat/}).check();
+    await expect(milk.getByRole('radio', {name:'Whole'})).not.toBeChecked();
+    await expect(editor.locator('#dishDiet')).toContainText('Vegan');
+    await editor.getByRole('checkbox', {name:/Espresso shot/}).check();
+    await editor.getByRole('checkbox', {name:/Cocoa dusting/}).check();
+    await editor.getByRole('button', {name:'Increase dish quantity'}).click();
+    await expect(total).toHaveText('€' + ((base + 1.6) * 2).toFixed(2));
+    await editor.locator('.dish-scroll').evaluate(element => { element.scrollTop = element.scrollHeight; });
+    await expect(total).toBeInViewport();
+
+    await editor.getByLabel('Special preparation instructions').fill('Warm cup');
+    await editor.getByRole('button', {name:'Reset customization'}).click();
+    await expect(total).toHaveText('€' + base.toFixed(2));
+    await expect(milk.getByRole('radio', {name:'Whole'})).toBeChecked();
+    await expect(editor.locator('#dishDiet')).not.toContainText('Vegan');
+    await expect(editor.getByRole('checkbox', {name:/Espresso shot/})).not.toBeChecked();
+    await expect(editor.getByLabel('Special preparation instructions')).toHaveValue('');
+    await page.keyboard.press('Escape');
+    await expect(editor).toBeHidden();
+    await expect(open).toBeFocused();
+});
+
 test('menu photographs load and a failed image leaves the dish usable', async ({page}) => {
     const urls = await page.locator('.menu-card img').evaluateAll(images => images.map(img=>img.src));
     expect(new Set(urls).size).toBe(50);

@@ -60,6 +60,8 @@ test('prices customization, keeps variants separate, and preserves selections wh
     extra('Mozzarella').checked = remove('Mozzarella').checked = true;
     edit();
     expect(id('saveDish').disabled).toBe(true);
+    submit('dishForm');
+    expect(text('cartCount')).toBe('1');
     extra('Mozzarella').checked = remove('Mozzarella').checked = false;
     extra('Olives').checked = remove('Basil').checked = true;
     form.querySelector('[name="Size"][value="Large"]').checked = true;
@@ -71,18 +73,77 @@ test('prices customization, keeps variants separate, and preserves selections wh
     expect(all('#cartItems li')).toHaveLength(2);
     expect(get(O).customItems[0].quantity).toBe(2);
     storage(O);
+    id('menuCart').classList.add('show');
     all('.edit-dish')[1].click();
+    expect(id('dishDialog').parentElement).toBe(id('menuCart'));
     expect(extra('Olives').checked).toBe(true);
     expect(remove('Basil').checked).toBe(true);
     expect(id('dishInstructions').value).toBe('Well done');
     expect(text('dishQuantity')).toBe('2');
     id('dishLess').click();
     submit('dishForm');
+    id('dishDialog').dispatchEvent(new Event('close'));
+    expect(document.activeElement.classList.contains('edit-dish')).toBe(true);
     expect(get(O).customItems[0].quantity).toBe(1);
     buyer();
     submit('orderForm');
     expect(text('receiptItems')).toMatch(/Size: Large.*Extra: Olives.*Without: Basil.*Well done/);
     expect(get(O).receipt.lines).toHaveLength(2);
+});
+
+test('closes the editor and handles missing and broken dish photos', async () => {
+    await start({images:false});
+    const buttons = all('.customize-dish');
+    const dialog = id('dishDialog');
+    const photo = id('dishDialogPhoto');
+    const fallback = 'assets/food-placeholder.svg';
+    const keydown = vi.fn();
+    document.body.addEventListener('keydown', keydown, {once:true});
+    buttons[0].click();
+    expect(photo.getAttribute('src')).toBe(fallback);
+    photo.dispatchEvent(new Event('error'));
+    expect(photo.getAttribute('src')).toBe(fallback);
+    dialog.dispatchEvent(new KeyboardEvent('keydown', {key:'Escape', bubbles:true}));
+    expect(keydown).not.toHaveBeenCalled();
+    dialog.dispatchEvent(new KeyboardEvent('keydown', {key:'Tab', bubbles:true}));
+    expect(keydown).toHaveBeenCalledTimes(1);
+    id('closeDish').click();
+    expect(dialog.open).toBe(false);
+    expect(document.activeElement).toBe(buttons[0]);
+    buttons[1].click();
+    expect(photo.getAttribute('src')).toBe(dishes[1].image);
+    photo.dispatchEvent(new Event('error'));
+    expect(photo.getAttribute('src')).toBe(fallback);
+});
+
+test('restores a legacy no-extras editor and skips malformed saved variants', async () => {
+    const valid = {name:'Espresso',quantity:1,selection:{portion:'Regular',instructions:'No saucer'}};
+    await start({before:() => set(O, {customItems:[
+        null, {name:'Unknown', quantity:1}, {...valid, quantity:'2'}, {...valid, quantity:0},
+        {...valid, quantity:100}, {...valid, selection:{}}, valid
+    ]})});
+    expect(text('cartCount')).toBe('1');
+    click('[aria-label="Edit Espresso"]');
+    expect(id('dishForm').querySelector('[name="extras"]')).toBeNull();
+    expect(id('dishInstructions').value).toBe('No saucer');
+});
+
+test('rejects additions beyond the distinct-item and per-variant limits', async () => {
+    await start({before:() => set(O, {quantities:Object.fromEntries(dishes.slice(1).map(dish => [dish.name,1])),
+        customItems:[{name:first,quantity:99,selection:{choices:{}}},{name:first,quantity:1,selection:{choices:{},instructions:'Ignored'}}]
+    })});
+    expect(all('#cartItems li')).toHaveLength(50);
+    expect(text('cartItems')).not.toContain('Ignored');
+    click('.add-to-cart');
+    expect(text('cartStatus')).toContain('maximum number of distinct items');
+    click('.customize-dish');
+    submit('dishForm');
+    expect(text('dishStatus')).toContain('up to 99 portions');
+    id('dishInstructions').value = 'New variant';
+    submit('dishForm');
+    expect(text('dishStatus')).toContain('maximum number of distinct items');
+    expect(id('dishDialog').open).toBe(true);
+    expect(all('#cartItems li')).toHaveLength(50);
 });
 
 test('resets the editor and updates dietary badges when choosing a plant milk', async () => {
@@ -329,6 +390,13 @@ test('restores, saves, validates and clears a contact draft, including storage e
     expect(id('contactName').value).toBe('');
 });
 
+test('uses the Budapest calendar at the UTC date boundary', async () => {
+    await start({before: () => vi.setSystemTime(new Date('2027-01-02T23:15:00Z'))});
+    expect(id('bookingDate').min).toBe('2027-01-03');
+    expect(id('bookingDate').max).toBe('2027-04-03');
+    expect(id('bookingDate').value).toBe('2027-01-04');
+});
+
 test('creates a local reservation, validates fields, rejects duplicates, and releases the table', async () => {
     await start();
     expect(id('bookingDate').value).toBe(date);
@@ -542,9 +610,14 @@ test('retries the same backend order, blocks concurrent cart changes, and shows 
     });
     await start({remote:true,fetcher});
     click('.add-to-cart');
+    click('.customize-dish');
     buyer();
     submit('orderForm');
     submit('orderForm');
+    submit('dishForm');
+    id('closeDish').click();
+    click('.customize-dish');
+    expect(id('dishDialog').open).toBe(false);
     click('.add-to-cart');
     click('#clearCart');
     expect(text('cartCount')).toBe('1');

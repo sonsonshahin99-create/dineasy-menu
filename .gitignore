@@ -5,8 +5,11 @@ playwright-report/
 test-results/
 .env
 .env.*
-!.env.example
-*.sqlite
-*.sqlite-*
-*.db
+
 *.log
+*.sqlite*
+*.db
+qr/*
+!qr/dineeasy-qr.png
+!qr/dineeasy-qr.svg
+backup/

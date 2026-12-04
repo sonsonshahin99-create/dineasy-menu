@@ -75,10 +75,14 @@ An order can have at most one customization row for a given non-null reference. 
 
 ## Review findings and limits
 
-- Foreign keys are declared, but neither the supplied schema nor the reviewed server initialization explicitly enables `PRAGMA foreign_keys = ON`. Enforcement should be verified on each connection before relying on it.
+- Foreign keys are declared in the schema. Node.js 24 enables foreign-key enforcement by default on `DatabaseSync` connections. Query `PRAGMA foreign_keys` to confirm the setting for other SQLite clients.
 - No cascading delete/update actions are declared. With foreign-key enforcement enabled, dependent rows can prevent deletion of a referenced order.
 - There are no CHECK constraints for positive quantities, nonnegative prices, guest limits, allowed order types, or date/time formats. These rules must be enforced by application validation or a future schema migration.
 - `NOT NULL` does not prevent empty strings.
 - TEXT primary keys in ordinary SQLite tables are not an explicit NOT NULL declaration. A future migration can add explicit NOT NULL constraints if required.
 - The schema does not enforce that `total_cents` equals the sum of item totals.
 - This is a static documentation review. No additional tests or coverage runs were performed.
+
+## Hosted database
+
+The Render deployment uses Neon PostgreSQL via [the PostgreSQL schema](../schema.postgres.sql) when the `DATABASE_URL` environment variable is set. See the [final verification report](../FINAL_VERIFICATION.md) for the live database and concurrency checks.

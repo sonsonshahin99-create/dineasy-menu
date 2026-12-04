@@ -253,7 +253,12 @@ test.each([
     [{consent:false}, /details/],
     [{guests:1.5}, /fits/],
     [{guests:0}, /fits/],
+    [{guests:true}, /fits/],
+    [{guests:[2]}, /fits/],
+    [{guests:'0x2'}, /fits/],
     [{table:1.5}, /fits/],
+    [{table:true}, /fits/],
+    [{table:[1]}, /fits/],
     [{guests:8}, /fits/]
 ])('rejects invalid reservation values %j', async (value, message) => {
     await expectError(await request('/api/reservations','POST',{...reservation,...value}),400,message);
