@@ -1,1 +1,266 @@
-
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DineEasy | Italian Kitchen & Table</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23141210%27/%3E%3Ctext x=%2716%27 y=%2724%27 text-anchor=%27middle%27 font-family=%27Georgia%27 font-size=%2724%27 fill=%27%23dfb873%27%3ED%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="visually-hidden-focusable skip-link" href="#menu">Skip to menu</a>
+  <header class="site-header sticky-top">
+    <nav class="navbar navbar-expand-lg container py-3" aria-label="Main navigation">
+      <a class="navbar-brand brand" href="#home">Dine<span>Easy</span><small>ITALIAN KITCHEN &amp; TABLE</small></a>
+      <button class="btn btn-outline-dark ms-auto me-2 order-lg-2 me-lg-0 ms-lg-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuCart" aria-controls="menuCart">
+        Cart <span id="cartCount" class="badge text-bg-dark">0</span>
+      </button>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="navigation">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">Our story</a></li>
+          <li class="nav-item"><a class="nav-link" href="#reviews">Reviews</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          <li class="nav-item"><a class="btn nav-reservation ms-lg-2" href="#reservations">Book a table</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section id="home" class="hero">
+      <div class="container hero-content">
+        <div class="hero-copy reveal">
+          <p class="eyebrow hero-label">ITALIAN ROOTS · MEDITERRANEAN SOUL</p>
+          <h1>Good food.<br><em>Good company.</em></h1>
+          <p class="hero-text">From the first bruschetta to the last sip of espresso, discover a menu made for slow lunches, long evenings and sharing a table.</p>
+          <div class="d-flex flex-wrap gap-3"><a class="btn btn-accent btn-lg" href="#menu">Explore the menu</a><a class="btn btn-outline-light btn-lg" href="#reservations">Reserve a table</a></div>
+        </div>
+      </div>
+    </section>
+    <section class="intro-band"><div class="container row g-3 mx-auto text-center">
+      <div class="col-4 reveal"><strong>50</strong><span>Menu items</span></div><div class="col-4 reveal"><strong>5</strong><span>Menu categories</span></div><div class="col-4 reveal"><strong>7</strong><span>Days a week</span></div>
+    </div></section>
+    <section id="menu" class="container menu-section section-space">
+      <div class="row align-items-end g-3 mb-4 reveal">
+        <div class="col-lg-8"><p class="eyebrow text-accent mb-2">FROM OUR KITCHEN</p><h2 class="section-title">Explore the menu.</h2><p class="text-secondary mb-0">Italian favourites, seasonal flavours and Mediterranean classics.</p></div>
+        <div class="col-lg-4"><label for="searchInput" class="form-label small fw-semibold">Find your favourite</label><input id="searchInput" class="form-control form-control-lg" type="search" placeholder="Search dishes or ingredients…" autocomplete="off"></div>
+      </div>
+      <div class="category-bar d-flex flex-wrap gap-2 mb-3 reveal" aria-label="Menu categories" id="categoryButtons"></div>
+      <div class="row g-2 align-items-end mb-3">
+        <div class="col-sm-6 col-lg-3"><label class="form-label" for="dietFilter">Dietary preference</label><select class="form-select" id="dietFilter"><option value="">All dishes</option><option>Vegetarian</option><option>Vegan</option><option>Halal</option><option>Spicy</option></select></div>
+      </div>
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4"><p class="small text-secondary mb-0" id="resultCount" aria-live="polite"></p><span class="small text-secondary">All prices in EUR</span></div>
+      <div id="menuItems"></div>
+      <div id="noResults" class="empty-state text-center p-5 d-none"><h3>No dishes found</h3><p>Try a different ingredient or category.</p><button class="btn btn-accent" id="resetButton" type="button">Show all dishes</button></div>
+      <noscript><p class="alert alert-warning">Enable JavaScript to view the menu and use the forms.</p></noscript>
+    </section>
+    <section id="about" class="about-section section-space"><div class="container"><div class="row align-items-center g-5">
+      <div class="col-lg-6 reveal">
+        <div class="food-photo story-photo">
+          <img class="story-image" loading="lazy" src="assets/menu/dining/rosemary-focaccia.jpg" alt="Rosemary focaccia">
+        </div>
+      </div>
+      <div class="col-lg-6 reveal"><p class="eyebrow text-accent">OUR STORY</p><h2 class="section-title">A little taste of the Mediterranean.</h2><p>DineEasy brings Italian cooking and Mediterranean hospitality together. Start with something to share, choose a classic pizza or a slow-cooked main, then finish with a handmade-style dessert and coffee.</p><p class="text-secondary">DineEasy is a four-member software development team project designed to make browsing a menu and planning a visit effortless.</p><a class="btn btn-outline-dark" href="#reservations">Plan your visit</a></div>
+    </div></div></section>
+    <section id="reservations" class="reservation-section section-space"><div class="container"><div class="row g-5 align-items-start">
+      <div class="col-lg-5 reveal reservation-intro">
+        <p class="eyebrow hero-label">THE DINING ROOM</p>
+        <h2 class="section-title">Make an evening of it.</h2>
+        <p class="reservation-intro-copy">Settle in for a slow lunch or a candlelit dinner. Choose your date, time, and favourite table in the room.</p>
+        <figure class="reservation-photo">
+          <img src="assets/fine-dining-room.jpg" alt="Fine-dining room with chandeliers and formally set tables" width="1260" height="900" loading="lazy">
+        </figure>
+        <dl class="reservation-hours">
+          <div><dt>Dining hours</dt><dd>Daily, 12:00–22:00</dd></div>
+          <div><dt>Last seating</dt><dd>21:00</dd></div>
+        </dl>
+      </div>
+      <div class="col-lg-7 reveal"><div class="form-panel">
+        <header class="reservation-panel-heading">
+          <h3 class="mb-1">Reserve a table</h3>
+          <p class="mb-0">Seating lasts 60 minutes. Keep your reservation reference after booking.</p>
+        </header>
+        <form id="reservationForm" class="row g-3">
+          <div class="col-md-4"><label class="form-label" for="bookingDate">Date *</label><input id="bookingDate" name="date" type="date" class="form-control" required></div>
+          <div class="col-md-4"><label class="form-label" for="bookingTime">Time *</label><select id="bookingTime" name="time" class="form-select" required><option value="">Select a time</option></select></div>
+          <div class="col-md-4"><label class="form-label" for="partySize">Guests *</label><select id="partySize" name="guests" class="form-select" required><option value="">Select</option></select></div>
+          <fieldset class="col-12 mt-4">
+            <legend class="h5 mb-2">Choose your table</legend>
+            <p class="small text-secondary mb-3" id="floorPlanStatus" role="status">Choose a date, time and party size to see available tables.</p>
+            <div class="floor-plan" role="group" aria-label="Dining room floor plan" aria-describedby="floorPlanStatus">
+              <div class="floor-windows"><span>Street-facing windows</span></div>
+              <div class="floor-tables" id="floorTables"></div>
+              <div class="floor-entrance"><span>Entrance</span></div>
+            </div>
+            <ul class="floor-legend list-unstyled d-flex flex-wrap gap-3 small mb-0 mt-2" aria-label="Floor plan legend">
+              <li><span aria-hidden="true" class="table-key key-available"></span>Available</li>
+              <li><span aria-hidden="true" class="table-key key-selected"></span>Your table</li>
+              <li><span aria-hidden="true" class="table-key key-unavailable"></span>Unavailable</li>
+            </ul>
+          </fieldset>
+          <div class="col-md-6"><label class="form-label" for="guestName">Full name *</label><input id="guestName" name="name" class="form-control" autocomplete="name" required maxlength="80"></div>
+          <div class="col-md-6"><label class="form-label" for="guestEmail">Email *</label><input id="guestEmail" name="email" class="form-control" type="email" autocomplete="email" required maxlength="120"></div>
+          <div class="col-12"><label class="form-label" for="guestPhone">Phone (optional)</label><input id="guestPhone" name="phone" class="form-control" type="tel" autocomplete="tel" maxlength="30"></div>
+          <div class="col-12"><label class="form-label" for="bookingNotes">Special requests (optional)</label><textarea id="bookingNotes" name="notes" class="form-control" rows="3" maxlength="500" placeholder="Occasion, seating preferences or dietary questions"></textarea></div>
+          <div class="col-12"><div class="form-check"><input type="checkbox" class="form-check-input" id="reservationConsent" required><label class="form-check-label small" for="reservationConsent">I agree to save my details for this reservation.</label></div></div>
+          <div class="col-12"><button class="btn btn-accent btn-lg w-100" type="submit">Save reservation</button></div>
+          <div class="col-12"><p class="mb-0 small" id="reservationStatus" role="status" aria-live="polite"></p></div>
+        </form>
+        <div class="saved-requests mt-4"><h4 class="h6">Your reservations on this device</h4><div id="reservationList"></div></div>
+      </div></div>
+    </div></div></section>
+    <section id="reviews" class="reviews-section section-space" aria-labelledby="reviewsTitle">
+      <div class="container">
+        <div class="reveal mb-4">
+          <h2 class="section-title" id="reviewsTitle">Guest reviews</h2>
+          <p class="text-secondary mb-0">Sample reviews for the DineEasy restaurant concept.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4 reveal">
+            <figure class="review-card h-100 mb-0">
+              <p class="review-stars" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span></p>
+              <blockquote><p>We shared the burrata and a Margherita by the window. The pizza had a lovely crisp edge, and the staff gave us plenty of time to catch up.</p></blockquote>
+              <figcaption class="fw-semibold">Sofia M.</figcaption>
+            </figure>
+          </div>
+          <div class="col-md-4 reveal">
+            <figure class="review-card h-100 mb-0">
+              <p class="review-stars" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span></p>
+              <blockquote><p>The seafood linguine was generous, with plenty of mussels and prawns. We ordered an extra focaccia to mop up the sauce.</p></blockquote>
+              <figcaption class="fw-semibold">Daniel K.</figcaption>
+            </figure>
+          </div>
+          <div class="col-md-4 reveal">
+            <figure class="review-card h-100 mb-0">
+              <p class="review-stars" aria-label="4 out of 5 stars"><span aria-hidden="true">★★★★☆</span></p>
+              <blockquote><p>Our group of six booked for Saturday dinner. It got lively later in the evening, but the tiramisu and espresso were worth lingering over.</p></blockquote>
+              <figcaption class="fw-semibold">Elena P.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="contact" class="section-space container"><div class="reveal mb-5"><p class="eyebrow text-accent">WE'D LOVE TO HEAR FROM YOU</p><h2 class="section-title">Get in touch.</h2><p class="text-secondary">Questions about the menu, a special occasion or your visit? <a href="#feedbackForm">Share feedback</a></p></div>
+      <div class="row g-4 mb-5">
+        <div class="col-md-4 reveal"><div class="info-card"><span class="info-kicker">FIND US</span><h3>Location</h3><address class="mb-2">Debrecen, Hungary</address><a href="https://www.openstreetmap.org/search?query=Debrecen%2C%20Hungary">View Debrecen on a map</a></div></div>
+        <div class="col-md-4 reveal"><div class="info-card"><span class="info-kicker">VISIT US</span><h3>Opening hours</h3><p class="mb-1">Monday–Sunday</p><p class="mb-0">12:00–22:00</p><small class="text-secondary">Last seating: 21:00</small></div></div>
+        <div class="col-md-4 reveal"><div class="info-card"><span class="info-kicker">TALK TO US</span><h3>Contact details</h3><p class="contact-email mb-2">feedback.dineeasy@gmail.com</p><a href="#contactForm">Open the enquiry form</a></div></div>
+      </div>
+      <div class="row g-5"><div class="col-lg-6 reveal"><h3>Enquiries</h3><p class="text-secondary small">Draft a message on this device about menu ingredients, seating or private events.</p><form id="contactForm" class="row g-3">
+        <div class="col-md-6"><label class="form-label" for="contactName">Name *</label><input id="contactName" class="form-control" name="name" autocomplete="name" required maxlength="80"></div>
+        <div class="col-md-6"><label class="form-label" for="contactEmail">Email *</label><input id="contactEmail" class="form-control" name="email" type="email" autocomplete="email" required maxlength="120"></div>
+        <div class="col-12"><label class="form-label" for="contactSubject">Topic *</label><select id="contactSubject" name="subject" class="form-select" required><option value="">Select topic</option><option>Menu and dietary questions</option><option>Reservations</option><option>Private events</option><option>General feedback</option></select></div>
+        <div class="col-12"><label class="form-label" for="contactMessage">Message *</label><textarea id="contactMessage" name="message" class="form-control" rows="5" required maxlength="1500"></textarea></div>
+        <div class="col-12 d-flex flex-wrap gap-2"><button class="btn btn-accent" type="submit">Save message draft</button><button class="btn btn-outline-secondary" type="button" id="clearContact">Clear saved draft</button></div><div class="col-12"><p id="contactStatus" role="status" class="small mb-0"></p></div>
+      </form></div><div class="col-lg-6 reveal"><h3>Frequently asked questions</h3><div class="accordion accordion-flush" id="faq">
+        <div class="accordion-item"><h4 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-controls="faq1" aria-expanded="false">How do reservations work?</button></h4><div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Choose an available table on the floor plan for a 60-minute seating. You can review or remove your reservation below the form.</div></div></div>
+        <div class="accordion-item"><h4 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-controls="faq2" aria-expanded="false">Are there vegetarian dishes?</button></h4><div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Use the Vegetarian filter to find pizzas, pasta, starters and desserts.</div></div></div>
+        <div class="accordion-item"><h4 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-controls="faq3" aria-expanded="false">Can I request a larger table?</button></h4><div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">The reservation form accepts up to eight guests. Use the private-events enquiry form for larger groups.</div></div></div>
+        <div class="accordion-item"><h4 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-controls="faq4" aria-expanded="false">Where is DineEasy located?</button></h4><div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">DineEasy is a restaurant concept based in Debrecen, Hungary.</div></div></div>
+      </div></div></div>
+      <form id="feedbackForm" class="row g-3 mt-4" method="post" action="/api/feedback" aria-labelledby="feedbackTitle">
+        <div class="col-12"><h3 id="feedbackTitle">Share feedback</h3></div>
+        <div class="col-md-6"><label class="form-label" for="feedbackName">Name *</label><input id="feedbackName" name="name" class="form-control" autocomplete="name" maxlength="80" required></div>
+        <div class="col-md-6"><label class="form-label" for="feedbackEmail">Email *</label><input id="feedbackEmail" name="email" type="email" class="form-control" autocomplete="email" maxlength="120" required></div>
+        <div class="col-md-4"><label class="form-label" for="feedbackRating">Rating (optional)</label><select id="feedbackRating" name="rating" class="form-select"><option value="">Select a rating</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+        <div class="col-12"><label class="form-label" for="feedbackMessage">Feedback *</label><textarea id="feedbackMessage" name="message" rows="4" class="form-control" maxlength="1500" required></textarea></div>
+        <div hidden><label for="feedbackWebsite">Leave this blank</label><input id="feedbackWebsite" name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="col-12"><button class="btn btn-accent" type="submit"><span id="feedbackSpinner" class="spinner-border spinner-border-sm d-none" aria-hidden="true"></span> Send feedback</button></div>
+        <div class="col-12"><p id="feedbackStatus" class="small mb-0" role="status"></p></div>
+      </form>
+    </section>
+  </main>
+  <footer class="site-footer py-5"><div class="container"><div class="row g-4"><div class="col-md-6"><a class="brand footer-brand" href="#home">Dine<span>Easy</span></a><p class="small mt-3 mb-0">Italian Kitchen &amp; Table · Software Development Team Project</p></div><div class="col-md-3"><h4 class="h6">Explore</h4><a href="#menu">Menu</a><a href="#reservations">Reservations</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></div><div class="col-md-3"><h4 class="h6">The team</h4><p class="small mb-0">Yassin Shahin<br>Adham Gamal<br>Abdelrahman Ahmed<br>Khaled Gebril</p></div></div><hr><div class="d-flex justify-content-between flex-wrap gap-2 small"><span>© 2026 DineEasy</span><a href="#home">Back to top</a></div><p class="small text-secondary mt-2 mb-0">Dietary classifications are for demonstration purposes.</p></div></footer>
+  <a id="backToTop" class="back-to-top" href="#home" aria-label="Back to top" hidden>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7"/>
+    </svg>
+  </a>
+  <div id="cartStatus" class="visually-hidden" role="status"></div>
+  <aside class="offcanvas offcanvas-end" tabindex="-1" id="menuCart" aria-labelledby="cartTitle">
+    <div class="offcanvas-header">
+      <h2 class="offcanvas-title h4" id="cartTitle">Your cart</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close cart"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <p class="alert alert-success d-none" id="orderStatus" role="status" tabindex="-1"></p>
+      <p class="text-secondary" id="cartEmpty">Your cart is empty.</p>
+      <ul class="list-group list-group-flush mb-4" id="cartItems"></ul>
+      <div id="cartSummary" class="border-top pt-3 mt-auto d-none">
+        <p class="d-flex justify-content-between fw-bold"><span>Total</span><span id="cartTotal"></span></p>
+        <form id="orderForm" class="order-form">
+          <h3 class="h5">Order details</h3>
+          <div class="mb-3">
+            <label for="orderName" class="form-label">Name for the order</label>
+            <input id="orderName" name="name" class="form-control" autocomplete="given-name" maxlength="80" required>
+          </div>
+          <div class="mb-3">
+            <label for="orderType" class="form-label">Order type</label>
+            <select id="orderType" name="type" class="form-select"><option>Dine in</option><option>Takeaway</option></select>
+          </div>
+          <div class="mb-3">
+            <label for="orderNotes" class="form-label">Order notes (optional)</label>
+            <textarea id="orderNotes" name="notes" class="form-control" rows="2" maxlength="300"></textarea>
+          </div>
+          <button type="submit" class="btn btn-accent w-100 mb-2" id="placeOrder">Place order</button>
+          <button type="button" class="btn btn-outline-secondary w-100" id="clearCart">Clear cart</button>
+        </form>
+      </div>
+      <p class="receipt-message d-none mt-4 mb-0" id="receiptMessage" role="status"></p>
+      <details class="order-receipt d-none mt-3" id="orderReceipt">
+        <summary id="receiptToggle">Latest receipt</summary>
+        <article class="receipt-body">
+          <header class="receipt-heading">
+            <h3 class="h4 mb-1">DineEasy receipt</h3>
+            <p class="mb-0" id="receiptReference"></p>
+          </header>
+          <dl class="receipt-details">
+            <div><dt>Order date</dt><dd id="receiptDate"></dd></div>
+            <div><dt>Name</dt><dd id="receiptName"></dd></div>
+            <div><dt>Order type</dt><dd id="receiptType"></dd></div>
+            <div id="receiptNotesRow"><dt>Notes</dt><dd id="receiptNotes"></dd></div>
+          </dl>
+          <table class="receipt-items">
+            <thead><tr><th scope="col">Item</th><th scope="col">Qty</th><th scope="col">Amount</th></tr></thead>
+            <tbody id="receiptItems"></tbody>
+            <tfoot><tr><th scope="row" colspan="2">Order total</th><td id="receiptTotal"></td></tr></tfoot>
+          </table>
+          <p class="small text-secondary mt-3 mb-0">A copy of your latest receipt is kept in this browser.</p>
+        </article>
+      </details>
+    </div>
+  </aside>
+  <dialog id="dishDialog" class="dish-dialog" aria-labelledby="dishDialogTitle">
+    <form id="dishForm" class="dish-form">
+      <div class="dish-scroll">
+        <div class="dish-hero"><img id="dishDialogPhoto" alt="" width="800" height="420"><button id="closeDish" type="button" class="btn btn-sm btn-dark dish-close" aria-label="Close customization">Close</button></div>
+        <div class="dish-content">
+          <h2 id="dishDialogTitle"></h2>
+          <p id="dishDialogDescription" class="mb-2"></p>
+          <p class="price mb-2" id="dishBasePrice"></p>
+          <p class="small mb-3" id="dishDiet"></p>
+          <div id="dishChoices"></div>
+          <label class="form-label w-100" for="dishInstructions">Special preparation instructions <small class="text-secondary">(optional)</small><textarea class="form-control mt-2" id="dishInstructions" name="instructions" maxlength="200" rows="2"></textarea></label>
+          <button type="button" id="resetDish" class="btn btn-sm btn-outline-secondary">Reset customization</button>
+          <p id="dishStatus" class="small mt-2 mb-0" role="status"></p>
+        </div>
+      </div>
+      <div class="dish-actions">
+        <div class="dish-quantity" role="group" aria-label="Quantity">
+          <button id="dishLess" type="button" class="btn btn-outline-secondary" aria-label="Decrease dish quantity">−</button>
+          <output id="dishQuantity" aria-label="Dish quantity">1</output>
+          <button id="dishMore" type="button" class="btn btn-outline-secondary" aria-label="Increase dish quantity">+</button>
+        </div>
+        <button id="saveDish" class="btn btn-accent"><span id="saveDishLabel">Add to Order</span><output id="dishPrice" aria-live="polite"></output></button>
+      </div>
+    </form>
+  </dialog>
+  <script src="assets/vendor/bootstrap.bundle.min.js"></script>
+  <script src="menu.js"></script>
+  <script src="customization.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
